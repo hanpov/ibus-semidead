@@ -343,6 +343,30 @@ is_cancel(guint keyval) {
     }
 }
 
+/*
+ * With the us(intl) base layout the compositor may deliver real dead keysyms
+ * (e.g. dead_acute instead of apostrophe). Map them back to the plain symbols
+ * the sequence tree is built on, so the engine handles them itself instead of
+ * letting the client's compose table turn ' + c into ć.
+ */
+static guint
+normalize_dead_keyval(guint keyval) {
+    switch (keyval) {
+        case IBUS_KEY_dead_acute:
+            return IBUS_KEY_apostrophe;
+        case IBUS_KEY_dead_diaeresis:
+            return IBUS_KEY_quotedbl;
+        case IBUS_KEY_dead_tilde:
+            return IBUS_KEY_asciitilde;
+        case IBUS_KEY_dead_circumflex:
+            return IBUS_KEY_asciicircum;
+        case IBUS_KEY_dead_grave:
+            return IBUS_KEY_grave;
+        default:
+            return keyval;
+    }
+}
+
 #define ibus_semidead_engine_enabled(e) (((IBusEngine*)(e))->enabled && (e)->enabled)
 
 static gboolean
@@ -360,6 +384,8 @@ do_ibus_semidead_engine_process_key_event(IBusEngine *engine,
 
     if (is_modifier(keyval))
         return FALSE;
+
+    keyval = normalize_dead_keyval(keyval);
 
 //    if (TRUE)
 //        return FALSE;

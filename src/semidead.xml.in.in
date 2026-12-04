@@ -21,7 +21,7 @@
 			<layout>us</layout>
 			<layout_variant>intl</layout_variant>
 			<longname>US, international semi dead keys</longname>
-			<description>English (US, international semi dead keys)</description>
+			<description>English (US, source international semi dead keys)</description>
 <!--			<rank>0</rank> -->
 		</engine>
 	</engines>
